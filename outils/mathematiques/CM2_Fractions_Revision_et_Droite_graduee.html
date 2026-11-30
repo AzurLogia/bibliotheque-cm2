@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CM2 | Fractions — Révisions et droite graduée</title>
+  <style>
+    :root {
+      --ink:#142c46;--muted:#547086;--navy:#173650;--teal:#086f80;--teal-2:#087c8f;
+      --light:#eef6fa;--line:#cddde6;--white:#fff;--yellow:#fff4d8;--ok:#e8f7ed;
+      --blue:#197aa4;--blue2:#3d9bce;--orange:#e4a344;--blank:#fff;
+      --shadow:0 12px 30px rgba(17,54,76,.09)
+    }
+    *,*:before,*:after{box-sizing:border-box}
+    body{margin:0;background:#f1f5f7;color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;line-height:1.42}
+    button,select{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,select:focus-visible{outline:3px solid #edab3c;outline-offset:3px}
+    .top{background:linear-gradient(112deg,#123650,#18556b);color:white;padding:22px max(24px,calc((100vw - 1200px)/2));}
+    .top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;opacity:.78;font-weight:800}
+    h1{font-size:clamp(1.48rem,2.8vw,2.15rem);line-height:1.16;margin:5px 0 6px;font-weight:800}
+    .subtitle{font-size:.98rem;opacity:.9;margin:0}
+    .top-meta{flex-shrink:0;text-align:right;font-size:.83rem;color:#d8eaf2;line-height:1.9}
+    .pill{display:inline-block;padding:3px 11px;border:1px solid #87b2c3;border-radius:20px;font-weight:700;color:white}
+    main{max-width:1200px;margin:0 auto;padding:24px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .tabs button{border:2px solid #d6e5ec;background:#fff;color:#2a5268;padding:12px 18px;font-size:1.04rem;font-weight:800;border-radius:12px}
+    .tabs button[aria-selected="true"]{background:#087080;color:white;border-color:#087080;box-shadow:0 4px 12px rgba(0,100,119,.15)}
+    .card{background:white;border:1px solid #dce8ee;border-radius:18px;box-shadow:var(--shadow)}
+    .controls{display:flex;align-items:end;gap:15px;flex-wrap:wrap;padding:16px 21px;margin-bottom:14px}
+    .field{display:flex;flex-direction:column;gap:5px;min-width:210px;flex:1}
+    .field label{font-size:.83rem;color:var(--muted);font-weight:750}
+    select{height:44px;background:white;color:var(--ink);padding:0 12px;border-radius:9px;border:1.5px solid #b8cbd7;font-weight:650;max-width:100%}
+    .legend{font-size:.84rem;color:var(--muted);margin:0;align-self:center;flex:1.1;min-width:180px}
+    .stage{overflow:hidden}
+    .stage-top{padding:18px 26px;background:#f7fbfd;border-bottom:1px solid #e0ecf1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .mini-kicker{display:flex;gap:10px;align-items:center;color:var(--teal);font-size:.84rem;letter-spacing:.035em;text-transform:uppercase;font-weight:850}
+    .exercise-index{font-weight:750;color:#667e8d;font-size:.9rem}
+    .question-block{padding:clamp(19px,3vw,34px) clamp(20px,4vw,48px) 25px;min-height:435px;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+    .task-head{display:flex;flex-direction:column;gap:10px}
+    #instruction{font-size:clamp(1.24rem,2.2vw,1.8rem);font-weight:770;line-height:1.38;color:#12344a;max-width:970px}
+    .hint{color:#516c7c;font-size:clamp(.88rem,1.3vw,1.02rem);margin:0}
+    .visual{display:flex;justify-content:center;align-items:center;margin-top:22px;min-height:155px;max-width:100%;}
+    .visual svg{display:block;width:100%;max-width:950px;height:auto;overflow:visible}
+    .fraction{display:inline-flex;vertical-align:middle;flex-flow:column nowrap;text-align:center;align-items:stretch;min-width:1.0em;line-height:1.08;position:relative;font-size:1.06em;margin:0 .09em}
+    .fraction .top-num{display:block;border-bottom:.095em solid currentColor;padding:0 .19em .11em}
+    .fraction .bottom-den{display:block;padding:.10em .19em 0}
+    .formula{background:#f6fafc;border:1px solid #dae7ef;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;max-width:100%;padding:22px 26px;font-size:clamp(1.7rem,3.8vw,2.6rem);font-weight:700;}
+    .formula.compact{font-size:clamp(1.35rem,3vw,2.15rem);padding:15px 20px}
+    .formula.blank{min-width:350px}
+    .plot-help{font-size:.94rem;color:var(--muted);text-align:center;margin-top:9px}
+    .correction{margin:0 26px 22px;background:#edf8f7;border:1.5px solid #8cc9c4;border-left:7px solid #178578;border-radius:12px;padding:17px 22px;}
+    .correction[hidden]{display:none}
+    .correction-heading{font-size:.84rem;text-transform:uppercase;font-weight:850;letter-spacing:.08em;color:#087363;margin-bottom:10px}
+    .correction-body{font-size:clamp(1.08rem,1.8vw,1.5rem);font-weight:720;line-height:1.7}
+    .correction-note{color:#385e60;font-size:.96rem;margin:9px 0 0;font-weight:520}
+    .bar{border-top:1px solid #e3edf2;padding:17px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{border-radius:11px;padding:12px 17px;border:2px solid transparent;font-size:1.01rem;font-weight:800;min-height:47px}
+    .btn-primary{background:var(--teal);color:white}
+    .btn-primary:hover{background:#065969}
+    .btn-outline{background:#fff;border-color:#98bdcb;color:#15556c}
+    .btn-outline:hover{background:#eef8fc}
+    .btn-small{font-size:.9rem;padding:9px 13px;min-height:40px}
+    .keyboard{font-size:.81rem;color:#657e8b}
+    kbd{font-family:inherit;font-weight:750;border:1px solid #c5d3dd;background:#fff;border-radius:4px;padding:1px 5px}
+    .teacher-notes{margin-top:16px;padding:0 21px 17px;}
+    .teacher-notes summary{cursor:pointer;font-weight:750;padding-top:16px;color:#1e576c}
+    .teacher-notes-content{color:#425d6b;font-size:.94rem;margin-top:9px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .note-item{background:#f6fafc;padding:12px 15px;border-radius:10px}
+    .note-item b{display:block;margin-bottom:4px;color:#1b566a}
+    footer{font-size:.8rem;color:#667e8d;text-align:center;margin:15px auto 8px}
+    .touch{cursor:pointer}
+    .touch rect{fill:transparent}
+    .touch:hover rect{fill:rgba(8,124,143,.08)}
+    .small-note{font-size:.82rem;color:#647987}
+    @media(max-width:700px){
+      main{padding:13px}.top{padding:16px}.top-meta{display:none}.tabs button{flex:1;padding:10px 12px}
+      .controls{padding:12px}.field{min-width:140px}.stage-top{padding:13px 15px}
+      .question-block{min-height:390px;padding:18px 13px 22px}.correction{margin:0 10px 15px;padding:12px}
+      .bar{padding:12px}.keyboard{display:none}.teacher-notes-content{grid-template-columns:1fr}
+      .formula.blank{min-width:0;width:100%}
+    }
+    :fullscreen main{max-width:1500px}
+    :fullscreen .question-block{min-height:56vh}
+    @media print{.top,.tabs,.controls,.bar,.teacher-notes,footer{display:none!important}.card{box-shadow:none;border:0}.stage-top{border:0}.correction{display:none!important}body{background:white}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <div class="eyebrow">Mathématiques · Numération · CM2</div>
+        <h1>Les fractions : je m'entraîne !</h1>
+        <p class="subtitle">Révisions sur ardoise &amp; découverte de la droite graduée</p>
+      </div>
+      <div class="top-meta"><span class="pill">Séance 4</span><br>Fonctionne hors connexion</div>
+    </div>
+  </header>
+  <main>
+    <nav class="tabs" role="tablist" aria-label="Choisir une partie">
+      <button id="tab-revision" type="button" role="tab" aria-selected="true" aria-controls="workarea">1 · Révisions</button>
+      <button id="tab-line" type="button" role="tab" aria-selected="false" aria-controls="workarea">2 · Droite graduée</button>
+    </nav>
+    <section class="controls card" aria-label="Réglages des exercices">
+      <div class="field">
+        <label for="skill">Type de question</label>
+        <select id="skill"></select>
+      </div>
+      <div class="field">
+        <label for="level">Difficulté</label>
+        <select id="level">
+          <option value="1">Consolidation</option>
+          <option value="2" selected>CM2 · Progressif</option>
+          <option value="3">Défi</option>
+        </select>
+      </div>
+      <button class="btn btn-outline btn-small" type="button" id="fullscreen" title="Afficher la page en plein écran">⛶ Plein écran</button>
+      <p class="legend" id="section-info">Un exercice aléatoire : les élèves répondent sur leur ardoise.</p>
+    </section>
+    <section id="workarea" class="stage card" aria-live="off">
+      <div class="stage-top">
+        <div class="mini-kicker"><span id="section-label">Révisions</span><span aria-hidden="true">·</span><span id="task-name">Lire une fraction</span></div>
+        <div class="exercise-index" id="counter">Question 1</div>
+      </div>
+      <div class="question-block">
+        <div class="task-head"><div id="instruction"></div><p class="hint" id="hint"></p></div>
+        <div class="visual" id="visual"></div>
+        <div class="plot-help" id="plot-help"></div>
+      </div>
+      <section id="correction" class="correction" hidden aria-live="polite">
+        <div class="correction-heading">Correction et explication</div>
+        <div id="correction-body" class="correction-body"></div>
+        <p id="correction-note" class="correction-note"></p>
+      </section>
+      <div class="bar">
+        <div class="actions">
+          <button type="button" id="correct" class="btn btn-outline">Afficher la correction</button>
+          <button type="button" id="next" class="btn btn-primary">Nouvel exercice →</button>
+        </div>
+        <div class="keyboard"><kbd>C</kbd> Corriger &nbsp;&nbsp; <kbd>Espace</kbd> Nouvel exercice</div>
+      </div>
+    </section>
+    <details class="teacher-notes card">
+      <summary>Repères pour conduire la séance (enseignant)</summary>
+      <div class="teacher-notes-content">
+        <div class="note-item"><b>① Révisions · 18 min</b>Faire alterner « lire », « représenter », « décomposer » et « encadrer ». Insister sur « Quelle est l'unité ? » et « En combien de parts égales ? »</div>
+        <div class="note-item"><b>② Droite graduée · 12 min</b>Observer de 0 à 1, compter les intervalles (pas les traits), puis lire ou placer des fractions, y compris au-delà de 1. Cliquer sur un trait pour tester un placement.</div>
+        <div class="note-item"><b>③ Manuel · 15 min</b>Choisir dans le manuel des exercices de lecture d'abscisses et de placement sur une droite graduée. Prévoir un travail supplémentaire pour les élèves rapides.</div>
+      </div>
+    </details>
+    <footer>Outil autonome pour la classe · Aucune connexion Internet · Aucune donnée enregistrée</footer>
+  </main>
+<script>
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const rand = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+  const sample = a => a[rand(0,a.length-1)];
+  const gcd = (a,b) => b ? gcd(b,a%b) : a;
+  const frac = (n,d) => `<span class="fraction" aria-label="${n} sur ${d}"><span class="top-num">${n}</span><span class="bottom-den">${d}</span></span>`;
+  const expression = (body,compact=false) => `<div class="formula${compact?' compact':''}">${body}</div>`;
+  const state = {section:'revision',question:0,correct:false,current:null,chosen:null,lastSignature:'',lastKind:'',levels:{revision:'2',line:'1'}};
+  const skillSet = {
+    revision:[['random','Au hasard · toutes les compétences'],['read','Lire une représentation'],['color','Représenter une fraction'],['regroup','Une part = plusieurs cases'],['decomp','Décomposer une fraction'],['recomp','Retrouver une fraction'],['bound','Encadrer entre deux entiers']],
+    line:[['random','Au hasard · lire ou placer'],['lineread','Lire une abscisse'],['lineplace','Placer une fraction']]
+  };
+  const names={read:'Lire une représentation',color:'Représenter une fraction',regroup:'Colorier après avoir regroupé',decomp:'Décomposer en unités entières',recomp:'Retrouver une fraction',bound:'Encadrer',lineread:'Lire un point',lineplace:'Placer un point'};
+  const denomSets={1:[2,3,4,5],2:[2,3,4,5,6,8],3:[3,4,5,6,8,10]};
+  function pickDen(level) {return sample(denomSets[level]);}
+  function numFor(level,d,kind) {
+    if(kind==='bound') return rand(1,level===1?1:level===2?2:3)*d + rand(1,d-1);
+    if(kind==='read' || kind==='color') {
+      const whole=rand(level===1?1:1,level===1?2:level===2?3:4);
+      let n=(whole-1)*d+rand(1,d);
+      if(Math.random()<.30) n=rand(1,d);
+      return n;
+    }
+    const upper=level===1?2:level===2?3:4;
+    const q=rand(1,upper);
+    const remainder=(Math.random()<.17 && kind==='decomp')?0:rand(1,d-1);
+    return q*d+remainder;
+  }
+  function unitBars(d,n,units,corrected) {
+    const totalHeight=units*83+18;
+    const W=920, startX=137, rectW=730, rectH=48;
+    let body=`<svg viewBox="0 0 ${W} ${totalHeight}" role="img" aria-label="${units} unités, chacune partagée en ${d} parties égales">`;
+    for(let i=0;i<units;i++) {
+      const y=12+i*83;
+      body+=`<text x="118" y="${y+29}" text-anchor="end" font-size="17" font-weight="700" fill="#4d7083">Unité ${i+1}</text>`;
+      for(let j=0;j<d;j++) {
+        const x=startX+j*rectW/d;
+        const filled=corrected && i*d+j<n;
+        body+=`<rect x="${x+1}" y="${y}" width="${rectW/d-2}" height="${rectH}" rx="3" stroke="#567387" stroke-width="1.7" fill="${filled?'#3d9bce':'#fff'}"/>`;
+      }
+    }
+    return body+'</svg>';
+  }
+  function sectorPath(cx,cy,r,d,k){
+    const a=-Math.PI/2+k*Math.PI*2/d, b=-Math.PI/2+(k+1)*Math.PI*2/d;
+    const x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(b),y2=cy+r*Math.sin(b);
+    const wide=(2*Math.PI/d)>Math.PI ? 1 : 0;
+    return `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${wide} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+  }
+  function unitCircles(d,n,units,corrected){
+    const rad=65,step=200,svgW=units*step+20;
+    let s=`<svg viewBox="0 0 ${svgW} 198" role="img" aria-label="${units} disques représentant chacun une unité et partagés en ${d} parts">`;
+    for(let i=0;i<units;i++) {
+      const cx=110+i*step,cy=86;
+      for(let j=0;j<d;j++) {
+        const filled=corrected && i*d+j<n;
+        s+=`<path d="${sectorPath(cx,cy,rad,d,j)}" stroke="#506d80" stroke-width="1.55" fill="${filled?'#3d9bce':'#fff'}"/>`;
+      }
+      s+=`<text x="${cx}" y="180" font-size="16" font-weight="700" text-anchor="middle" fill="#4d7083">Unité ${i+1}</text>`;
+    }
+    return s+'</svg>';
+  }
+  function unitGraphic(q,filled){return q.shape==='circle'?unitCircles(q.den,q.n,q.units,filled):unitBars(q.den,q.n,q.units,filled)}
+  function countGraphic(q,filled) {
+    const count=q.cells,colored=q.parts*q.cells/q.targetDen;
+    const W=925,x0=38,cellW=849/count,y=42;
+    let s=`<svg viewBox="0 0 ${W} 165" role="img" aria-label="Une unité entière partagée en ${count} petites cases">`;
+    s+=`<text x="${W/2}" y="25" text-anchor="middle" fill="#567184" font-weight="700" font-size="17">Une seule unité</text>`;
+    for(let i=0;i<count;i++){
+      s+=`<rect x="${x0+i*cellW+1}" y="${y}" width="${cellW-2}" height="73" rx="3" fill="${filled&&i<colored?'#3d9bce':'#fff'}" stroke="#486d82" stroke-width="1.5"/>`;
+      if(filled&&i>0&&i%(count/q.targetDen)===0) s+=`<line x1="${x0+i*cellW}" y1="${y-8}" x2="${x0+i*cellW}" y2="${y+82}" stroke="#d58b23" stroke-width="4"/>`;
+    }
+    return s+`<text x="${W/2}" y="150" font-size="16" fill="#567184" text-anchor="middle">${count} petites cases dans l'unité</text></svg>`;
+  }
+  function buildReview(kind,level){
+    if(kind==='regroup') {
+      const configs=level===1?[[8,4,1],[8,4,3],[6,3,1],[12,3,1]]:level===2?[[8,4,3],[12,3,2],[12,4,3],[10,5,2],[16,4,3],[12,6,5]]:[[12,4,3],[16,8,3],[18,6,5],[15,5,4],[12,3,2],[20,5,3]];
+      const [cells,targetDen,parts]=sample(configs);
+      return {kind,level,cells,targetDen,parts,signature:`r-${cells}-${targetDen}-${parts}`};
+    }
+    if(kind==='recomp'){
+      const den=pickDen(level),whole=rand(1,level===1?2:level===2?3:4),remainder=rand(1,den-1);
+      return {kind,level,den,whole,remainder,n:whole*den+remainder,signature:`co-${den}-${whole}-${remainder}`};
+    }
+    const den=pickDen(level),n=numFor(level,den,kind);
+    const units=Math.max(2,Math.ceil(n/den)+(n%den===0&&kind==='color'?1:0));
+    const shape=den===10?'bar':Math.random()<.48?'circle':'bar';
+    return {kind,level,den,n,units,shape,signature:`${kind}-${n}-${den}-${shape}`};
+  }
+  function buildLine(kind,level){
+    const den=pickDen(level);
+    const units=level===1?2:level===2?3:4;
+    const n=rand(1,units*den-1);
+    return {kind,level,den,n,units,signature:`${kind}-${n}-${den}-${units}`};
+  }
+  function drawNumberLine(q) {
+    const total=q.den*q.units,W=1020,left=65,right=933,y=109,width=right-left;
+    const tickX=i=>left+width*i/total;
+    let svg=`<svg id="number-line" viewBox="0 0 ${W} 225" role="img" aria-label="Droite graduée de zéro à ${q.units}, avec ${q.den} intervalles égaux par unité">`;
+    svg+=`<line x1="${left-7}" y1="${y}" x2="974" y2="${y}" stroke="#26475e" stroke-width="3"/>`;
+    svg+=`<path d="M 965 ${y-9} L 980 ${y} L 965 ${y+9}" fill="none" stroke="#26475e" stroke-width="3"/>`;
+    for(let i=0;i<=total;i++){
+      const x=tickX(i),major=i%q.den===0;
+      svg+=`<line x1="${x}" x2="${x}" y1="${major?82:95}" y2="${major?138:123}" stroke="${major?'#1e435a':'#5b8399'}" stroke-width="${major?3:2}"/>`;
+      if(major)svg+=`<text x="${x}" y="174" text-anchor="middle" font-size="24" font-weight="800" fill="#18384e">${i/q.den}</text>`;
+    }
+    const showA=q.kind==='lineread'||state.correct;
+    if(showA) {
+      const x=tickX(q.n);
+      svg+=`<path d="M ${x} 71 L ${x} 89" stroke="#c96d28" stroke-width="2.5"/>`;
+      svg+=`<circle cx="${x}" cy="${y}" r="8" fill="#e89a35" stroke="#fff" stroke-width="2.5"/>`;
+      svg+=`<text x="${x}" y="60" text-anchor="middle" font-size="26" font-weight="850" fill="#bd6625">${q.kind==='lineread'?'A':'B'}</text>`;
+    }
+    if(q.kind==='lineplace' && state.chosen!==null && (!state.correct || state.chosen!==q.n)) {
+      const x=tickX(state.chosen);
+      svg+=`<circle cx="${x}" cy="${y}" r="7" fill="${state.correct?'none':'#77569a'}" stroke="#77569a" stroke-width="3" ${state.correct?'stroke-dasharray="3 3"':''}/>`;
+      svg+=`<text x="${x}" y="203" text-anchor="middle" font-size="15" font-weight="700" fill="#77569a">Essai</text>`;
+    }
+    if(q.kind==='lineplace'&&!state.correct){
+      const half=width/total/2;
+      for(let i=0;i<=total;i++){
+        const x=tickX(i);
+        svg+=`<g class="touch" data-tick="${i}" role="button" tabindex="0" aria-label="Graduation ${i}"><rect x="${x-half}" y="${y-45}" width="${2*half}" height="96" /></g>`;
+      }
+    }
+    svg+='</svg>';
+    return svg;
+  }
+  function problemView(q){
+    if(q.kind==='read')return {
+      instruction:'Quelle fraction représente la partie coloriée ?',
+      hint:'Attention : chaque figure représente une unité entière. Compte les parts dans UNE unité avant de compter toutes les parts coloriées.',
+      graphic:unitGraphic(q,true),
+      answer:frac(q.n,q.den),
+      note:`Chaque unité est partagée en ${q.den} parts égales. On compte ${q.n} parts coloriées : ce sont ${q.n} ${q.den===2?'demis':q.den===3?'tiers':q.den===4?'quarts':'parts de '+q.den}.`
+    };
+    if(q.kind==='color')return {
+      instruction:`Sur ton ardoise, représente ${frac(q.n,q.den)} en coloriant les parts nécessaires.`,
+      hint:q.shape==='circle'?'Tu peux reproduire rapidement les disques. Chaque disque correspond à 1 unité.':'Tu peux reproduire rapidement les bandes. Chaque bande correspond à 1 unité.',
+      graphic:unitGraphic(q,state.correct),
+      answer:frac(q.n,q.den),
+      note:`Il faut colorier ${q.n} parts de taille 1/${q.den}. Cela représente ${Math.floor(q.n/q.den)} unité(s) entière(s)${q.n%q.den?' et '+q.n%q.den+' part(s) supplémentaire(s)':''}.`
+    };
+    if(q.kind==='regroup'){
+      const colored=q.parts*q.cells/q.targetDen;
+      return {
+        instruction:`Une unité est partagée en ${q.cells} petites cases. Colorie ${frac(q.parts,q.targetDen)} de cette unité.`,
+        hint:'Commence par former des groupes de cases : combien de cases dans chaque part demandée ?',
+        graphic:countGraphic(q,state.correct),
+        answer:`${colored} case${colored>1?'s':''} coloriée${colored>1?'s':''} sur ${q.cells}`,
+        note:`Pour faire ${q.targetDen} parts égales, il faut ${q.cells} ÷ ${q.targetDen} = ${q.cells/q.targetDen} case(s) par part. On prend ${q.parts} part(s), donc ${colored} case(s).`
+      };
+    }
+    if(q.kind==='decomp'){
+      const whole=Math.floor(q.n/q.den),rem=q.n%q.den;
+      return {
+        instruction:'Décompose cette fraction en unités entières et en fraction inférieure à 1.',
+        hint:'Combien de groupes de '+q.den+' parts peut-on former ?',
+        graphic:expression(`${frac(q.n,q.den)} <span>=</span> <span>?</span>`),
+        answer: rem===0 ? `${frac(q.n,q.den)} = ${whole}` : `${frac(q.n,q.den)} = ${whole} + ${frac(rem,q.den)}`,
+        note: rem===0 ? `${q.n} ÷ ${q.den} = ${whole}, sans reste : la fraction est égale à un entier.` : `Dans ${q.n} parts, on forme ${whole} unité(s) complète(s) de ${q.den} parts, puis il reste ${rem} part(s).`
+      };
+    }
+    if(q.kind==='recomp')return {
+      instruction:'Écris cette quantité sous la forme d’une seule fraction.',
+      hint:'Une unité entière contient autant de parts que le dénominateur.',
+      graphic:expression(`${q.whole} <span>+</span> ${frac(q.remainder,q.den)} <span>=</span> <span>?</span>`),
+      answer:`${q.whole} + ${frac(q.remainder,q.den)} = ${frac(q.n,q.den)}`,
+      note:`${q.whole} unité(s), c’est ${q.whole} × ${q.den} = ${q.whole*q.den} parts. Avec ${q.remainder} part(s) en plus, cela fait ${q.n} parts.`
+    };
+    if(q.kind==='bound') {
+      const whole=Math.floor(q.n/q.den),rem=q.n%q.den;
+      return {
+        instruction:'Encadre cette fraction entre deux entiers consécutifs.',
+        hint:'Tu peux d’abord trouver le nombre d’unités entières.',
+        graphic:expression(`? <span>&lt;</span> ${frac(q.n,q.den)} <span>&lt;</span> ?`),
+        answer:`${whole} &lt; ${frac(q.n,q.den)} &lt; ${whole+1}`,
+        note:`${frac(q.n,q.den)} = ${whole} + ${frac(rem,q.den)}. La partie ${frac(rem,q.den)} est plus petite que 1.`
+      };
+    }
+    if(q.kind==='lineread') {
+      const whole=Math.floor(q.n/q.den),rem=q.n%q.den;
+      return {
+        instruction:'Quelle fraction correspond au point A ?',
+        hint:'Regarde combien d’intervalles égaux il y a entre 0 et 1. Compte ensuite les intervalles jusqu’à A.',
+        graphic:drawNumberLine(q),
+        answer:`A = ${frac(q.n,q.den)}`,
+        note:`Chaque unité vaut ${q.den} intervalles égaux. A est à ${q.n} intervalles de zéro${whole>0&&rem>0?' : '+q.n+'/'+q.den+' = '+whole+' + '+rem+'/'+q.den:''}. D’autres écritures équivalentes peuvent être correctes.`
+      };
+    }
+    if(q.kind==='lineplace')return {
+      instruction:`Place le point B d’abscisse ${frac(q.n,q.den)} sur cette droite graduée.`,
+      hint:'Les élèves placent B sur leur ardoise. Ensuite, tu peux cliquer sur la graduation choisie pour faire un essai au tableau.',
+      graphic:drawNumberLine(q),
+      answer:`B = ${frac(q.n,q.den)}`,
+      note:`Chaque unité compte ${q.den} intervalles. Il faut avancer de ${q.n} intervalles de longueur 1/${q.den} à partir de zéro.${state.chosen!==null?` Le placement testé correspond à ${state.chosen}/${q.den}${state.chosen===q.n?' : c’est exact.':' : ce n’est pas le point attendu.'}`:''}`
+    };
+  }
+  function setSection(section){
+    state.levels[state.section]=$('level').value;
+    state.section=section;
+    $('level').value=state.levels[section];
+    state.question=0;state.correct=false;state.chosen=null;
+    $('tab-revision').setAttribute('aria-selected',String(section==='revision'));
+    $('tab-line').setAttribute('aria-selected',String(section==='line'));
+    $('section-label').textContent=section==='revision'?'Révisions':'Droite graduée';
+    $('section-info').textContent=section==='revision'?'On révise les compétences des séances précédentes. Réponse sur ardoise.':'On observe la graduation, puis on lit ou on place une fraction.';
+    const sel=$('skill');sel.innerHTML=skillSet[section].map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
+    nextQuestion();
+  }
+  function nextQuestion(){
+    let kind=$('skill').value;
+    const pool=state.section==='revision'?['read','color','regroup','decomp','recomp','bound']:['lineread','lineplace'];
+    let q;
+    for(let tries=0;tries<15;tries++){
+      const selected=kind==='random'?sample(pool):kind;
+      q=state.section==='revision'?buildReview(selected,Number($('level').value)):buildLine(selected,Number($('level').value));
+      if(q.signature!==state.lastSignature && !(kind==='random'&&selected===state.lastKind))break;
+    }
+    state.current=q;state.lastSignature=q.signature;state.lastKind=q.kind;
+    state.question++;state.correct=false;state.chosen=null;
+    render();
+  }
+  function render(){
+    const q=state.current;if(!q)return;
+    const v=problemView(q);
+    $('counter').textContent=`Question ${state.question}`;
+    $('task-name').textContent=names[q.kind];
+    $('instruction').innerHTML=v.instruction;
+    $('hint').textContent=v.hint;
+    $('visual').innerHTML=v.graphic;
+    $('correction-body').innerHTML=v.answer;
+    $('correction-note').innerHTML=v.note;
+    $('correction').hidden=!state.correct;
+    $('correct').textContent=state.correct?'Masquer la correction':'Afficher la correction';
+    $('plot-help').textContent=q.kind==='lineplace'&&!state.correct ? (state.chosen===null?'Placement possible au tableau : clique sur une graduation.':`Essai enregistré sur la graduation choisie. Tu peux modifier le placement.`) : '';
+  }
+  function toggleCorrection(){state.correct=!state.correct;render();}
+  $('tab-revision').addEventListener('click',()=>setSection('revision'));
+  $('tab-line').addEventListener('click',()=>setSection('line'));
+  $('skill').addEventListener('change',()=>{state.question=0;nextQuestion()});
+  $('level').addEventListener('change',()=>{state.levels[state.section]=$('level').value;state.question=0;nextQuestion()});
+  $('next').addEventListener('click',nextQuestion);
+  $('correct').addEventListener('click',toggleCorrection);
+  $('visual').addEventListener('click',(e)=>{
+    const hit=e.target.closest('[data-tick]');
+    if(hit&&state.current&&state.current.kind==='lineplace'&&!state.correct){state.chosen=Number(hit.getAttribute('data-tick'));render();}
+  });
+  $('visual').addEventListener('keydown',(e)=>{
+    if(e.key==='Enter'||e.key===' '){const hit=e.target.closest('[data-tick]');if(hit){e.preventDefault();state.chosen=Number(hit.getAttribute('data-tick'));render();}}
+  });
+  $('fullscreen').addEventListener('click',()=>{
+    if(document.fullscreenElement){document.exitFullscreen?.();}
+    else{document.documentElement.requestFullscreen?.();}
+  });
+  document.addEventListener('keydown',e=>{
+    const tag=e.target.tagName;
+    if(['SELECT','BUTTON','INPUT','TEXTAREA','SUMMARY'].includes(tag)||e.target.closest?.('[data-tick]'))return;
+    if(e.key.toLowerCase()==='c'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();toggleCorrection()}
+    if(e.code==='Space'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();nextQuestion()}
+  });
+  setSection('revision');
+</script>
+</body>
+</html>
