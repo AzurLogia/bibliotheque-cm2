@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Le défi des signaux — Sciences CM2 • Séance 2</title>
+<style>
+:root{color-scheme:light;--navy:#132943;--navy2:#203b58;--ink:#172b44;--muted:#60748a;--blue:#2760a0;--yellow:#f6bf55;--line:#dbe4ed;--bg:#edf3f8;--green:#10785b;--red:#a5384b}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 85% 4%,#346386 0,#193650 38%,#0b1c2f 90%);color:var(--ink)}
+body{padding:clamp(7px,1.3vh,16px);min-height:100vh;display:flex;justify-content:center;align-items:stretch}
+button{cursor:pointer;font:inherit}button:focus-visible{outline:4px solid #e8ab39;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+.app{width:min(1320px,100%);min-height:calc(100vh - 26px);border-radius:23px;background:#fbfdff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 70px #0005}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 28px;background:var(--navy);color:white}
+.logo{display:flex;align-items:center;gap:12px;font-weight:850;font-size:clamp(15px,1.6vw,22px)}.logoIcon{background:var(--yellow);border-radius:12px;width:42px;height:42px;display:grid;place-items:center;font-size:24px}
+.topAside{font-size:13px;color:#c5d5e6;text-align:right}.content{flex:1;display:flex;flex-direction:column;padding:clamp(14px,2.4vw,36px)}
+.screen{display:none;flex:1}.screen.active{display:flex}.tag{font-size:14px;color:#2768a5;font-weight:850;letter-spacing:.11em;text-transform:uppercase}
+h1{font-size:clamp(34px,4.7vw,67px);line-height:1.04;margin:16px 0;letter-spacing:-.04em}h2{font-size:clamp(24px,3vw,38px);line-height:1.17;margin:11px 0}
+.lead{font-size:clamp(17px,2vw,24px);line-height:1.52;color:#4e647c;max-width:680px}.intro{display:grid!important;grid-template-columns:1.12fr .88fr;gap:25px;align-items:center}.intro:not(.active){display:none!important}
+.introArt{background:#e6f0fa;border-radius:26px;padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;transform:rotate(1deg)}.artSquare{border-radius:18px;background:white;min-height:115px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;box-shadow:0 7px 12px #16375612}.artSquare span{font-size:51px;line-height:1.2}.artSquare small{font-weight:750;color:#506884;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:17px 0 28px}.chip{padding:9px 14px;border-radius:99px;background:#e8f0f8;font-size:14px;font-weight:750;color:#335e87}.btn{border:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:49px;border-radius:12px;padding:12px 20px;font-weight:800;font-size:16px;background:var(--navy);color:white}.btn:hover:not(:disabled){filter:brightness(1.13)}.btn.primary{background:var(--yellow);color:#32240c;font-size:18px;min-height:55px}.btn.secondary{border:2px solid #c1d0df;color:#334a61;background:white}.btn.ghost{color:#405a73;background:#e7eef5}
+.game{flex-direction:column}.gameHead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.gameHead .subline{font-size:15px;color:#607890;font-weight:650;margin-top:3px}.counter{white-space:nowrap;font-size:16px;font-weight:850;color:#2c5079;margin-top:5px}.progress{height:9px;border-radius:99px;overflow:hidden;background:#dce7f1;margin:13px 0 17px}.bar{height:100%;width:0;background:linear-gradient(90deg,#f3bb4a,#da9148);transition:width .25s}
+.playGrid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(15px,2.5vw,36px);flex:1;min-height:0}
+.caseCard{position:relative;background:linear-gradient(152deg,#e7f2fe,#f2f7fc 62%,#dcebf6);border:2px solid #d5e4f2;border-radius:21px;padding:clamp(16px,2.5vw,30px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:350px}
+.caseIcon{font-size:clamp(78px,11vw,154px);line-height:1.1;filter:drop-shadow(0 11px 7px #18345423);margin-bottom:13px}.caseCard h2{max-width:590px;font-size:clamp(22px,2.5vw,34px);line-height:1.3;font-weight:800;margin:4px 0 10px}.caseNum{font-weight:800;background:#fff9;border:1px solid #c8dced;color:#446587;border-radius:99px;padding:6px 12px;font-size:13px}.caseHint{font-size:14px;line-height:1.45;color:#566d85;max-width:550px;margin-top:7px}
+.actionPane{display:flex;flex-direction:column;justify-content:center;min-width:0}.actionPane h3{margin:0 0 6px;font-size:clamp(18px,2vw,25px);line-height:1.25;color:#263f59}.actionDesc{font-size:14px;line-height:1.35;color:#62788f;margin-bottom:12px}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.type{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:66px;background:#fff;border:2px solid #d6e1eb;border-radius:13px;color:#26435e;text-align:left;font-size:clamp(15px,1.45vw,19px);font-weight:750}.type .emoji{font-size:25px;flex-shrink:0}.type .tick{margin-left:auto;font-size:19px;color:#8da2b5}.type:hover:not(:disabled){background:#f0f7ff;border-color:#94b1cf}.type.selected{background:#e5f1ff;border-color:#2568ad}.type.selected .tick{color:#216aa9}.type.correct{background:#e1f8ed;border-color:#168366}.type.correct .tick{color:#168366}.type.missed{background:#e1f8ed;border-color:#168366}.type.wrong{background:#fce8e8;border-color:#bb4256}.type:disabled{opacity:1;cursor:default}
+.feedback{display:none;background:#eef5fb;border-left:5px solid #346fa8;border-radius:11px;padding:13px 15px;margin-top:12px;font-size:clamp(14px,1.5vw,18px);line-height:1.42}.feedback.visible{display:block}.feedback strong{display:block;color:#193e60;margin-bottom:3px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.footer{border-top:1px solid #e1e9f1;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:11px 28px;font-size:12px;color:#647991}.kbd{display:inline-block;background:#fff;border:1px solid #bdcbd9;padding:2px 6px;border-radius:5px;color:#3a5771;font-weight:800}
+.end{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px}.endHero{font-size:65px}.end h1{font-size:clamp(31px,4vw,53px);margin:7px 0}.end p{font-size:20px;line-height:1.48;color:#506783;max-width:790px;margin:0}.lesson{background:#ebf3fb;padding:18px 24px;border-radius:16px;max-width:840px;text-align:left;font-size:17px;line-height:1.5;margin:8px 0 12px}.lesson strong{color:#194a75}.endActions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@media (max-width:880px){.intro{grid-template-columns:1fr}.introArt{display:none}.playGrid{grid-template-columns:1fr}.caseCard{min-height:180px;padding:14px}.caseIcon{font-size:70px;margin:0}.caseCard h2{font-size:23px}.types{grid-template-columns:repeat(3,minmax(0,1fr))}.type{min-height:55px}.gameHead{gap:7px}.footer .hint{display:none}}
+@media (max-width:550px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.logoIcon{width:33px;height:33px}.topAside{display:none}.content{padding:14px}.footer{padding:10px 14px}.caseCard h2{font-size:20px}.caseIcon{font-size:54px}.type{padding:10px;font-size:14px}.type .emoji{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" role="application" aria-label="Défi collectif sur les différents types de signaux">
+<header><div class="logo"><span class="logoIcon">📡</span><span>SCIENCES • CM2 <span style="color:#f6bf55">/</span> Signal et information</span></div><div class="topAside">Séance 2 • Les différents types de signaux</div></header>
+<main class="content">
+<section id="intro" class="screen intro active" aria-labelledby="introTitle">
+<div><div class="tag">Défi collectif interactif</div><h1 id="introTitle">Le laboratoire<br>des signaux</h1><p class="lead">Une sirène, un voyant, un geste ou une onde radio… <strong>Comment classer tous ces signaux ?</strong> À vous de résoudre les situations !</p><div class="chips"><span class="chip">10 situations</span><span class="chip">Deux manches</span><span class="chip">10–12 minutes</span><span class="chip">100 % hors connexion</span></div><button id="start" class="btn primary">Lancer le défi &nbsp;→</button></div>
+<div class="introArt" aria-hidden="true"><div class="artSquare"><span>🔔</span><small>Sonore</small></div><div class="artSquare"><span>🚸</span><small>Optique</small></div><div class="artSquare"><span>🚨</span><small>Lumineux</small></div><div class="artSquare"><span>📡</span><small>Radio</small></div><div class="artSquare"><span>⌚</span><small>Tactile</small></div><div class="artSquare"><span>👃</span><small>Olfactif</small></div></div>
+</section>
+<section id="game" class="screen game" aria-labelledby="question">
+<div class="gameHead"><div><div id="roundName" class="tag">Manche 1 • Un signal, une famille</div><div id="roundDesc" class="subline">Observe la situation et choisis le type de signal correspondant.</div></div><div class="counter" id="counter">1 / 10</div></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="playGrid"><div class="caseCard"><span id="caseNum" class="caseNum">Situation 1</span><div id="caseIcon" class="caseIcon" aria-hidden="true">🔔</div><h2 id="question">Le signal</h2><div id="caseHint" class="caseHint"></div></div>
+<div class="actionPane"><h3 id="prompt">Comment classer ce signal ?</h3><div id="instructions" class="actionDesc">Choisis une réponse. Puis affiche la correction.</div><div class="types" id="types"></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="actions"><button class="btn primary" id="check">Révéler la correction ✓</button><button class="btn" id="next" style="display:none">Situation suivante →</button><button class="btn ghost" id="back">← Retour</button></div></div></div>
+</section>
+<section id="end" class="screen end" aria-labelledby="endTitle"><div class="endHero">🎓</div><div class="tag">Défi terminé</div><h1 id="endTitle">Des signaux très différents !</h1><p>Un signal peut être sonore, optique, lumineux, tactile ou olfactif. Les appareils peuvent aussi transmettre des signaux par ondes radio.</p><div class="lesson"><strong>Deux idées essentielles :</strong><br>• Un même dispositif peut associer <strong>plusieurs formes de signaux</strong> : une sirène et des feux clignotants, par exemple.<br>• Les signaux <strong>lumineux</strong> sont visibles par nos yeux. Dans notre classement, on distingue les lumières des <strong>panneaux, dessins et gestes</strong> (signaux optiques). Les <strong>ondes radio</strong>, elles, sont captées par des appareils.</div><div class="endActions"><button class="btn primary" id="restart">Recommencer ↻</button><button class="btn secondary" id="review">Revoir la dernière situation</button></div></section>
+</main>
+<div class="footer"><span>Défi de classement • En complément des fiches Jocastore et Pass Éducation</span><span class="hint">Touches <span class="kbd">1</span> à <span class="kbd">6</span> pour choisir · <span class="kbd">Entrée</span> pour corriger / avancer · <span class="kbd">←</span> pour revenir</span></div>
+</div>
+<script>
+'use strict';
+const labels=[
+ {id:'sonore',icon:'🔊',name:'Sonore'},
+ {id:'optique',icon:'👁️',name:'Optique'},
+ {id:'lumineux',icon:'💡',name:'Lumineux'},
+ {id:'radio',icon:'📶',name:'Radio'},
+ {id:'tactile',icon:'✋',name:'Tactile'},
+ {id:'olfactif',icon:'👃',name:'Olfactif'}
+];
+const cases=[
+ {icon:'🚪',title:'Un pictogramme « SORTIE » est imprimé sur une porte, sans éclairage.',hint:'On comprend l’information en regardant un dessin et des lettres.',answers:['optique'],reason:'Il s’agit d’un signal optique : un symbole et un texte que l’on voit. Le panneau ne produit pas lui-même de lumière.'},
+ {icon:'🚗',title:'Le voyant orange du tableau de bord s’allume et clignote.',hint:'C’est l’émission de lumière qui attire l’attention du conducteur.',answers:['lumineux'],reason:'Le voyant transmet l’information grâce à sa lumière. C’est un signal lumineux (et donc également visible).'},
+ {icon:'🏅',title:'L’arbitre donne trois coups de sifflet pendant une rencontre sportive.',hint:'Le signal est reconnaissable même lorsqu’on ne regarde pas l’arbitre.',answers:['sonore'],reason:'On reçoit l’information grâce à un son : le sifflet. C’est un signal sonore.'},
+ {icon:'🏡',title:'Une télécommande ouvre le portail de la maison sans câble.',hint:'Un ordre parvient au moteur du portail à distance.',answers:['radio'],reason:'Dans ce dispositif, l’ordre est transmis par ondes radio. Elles ne s’entendent pas et ne se voient pas directement.'},
+ {icon:'⌚',title:'Une montre vibre discrètement sur le poignet pour rappeler un rendez-vous.',hint:'Pas de sonnerie : c’est la sensation sur la peau qui avertit.',answers:['tactile'],reason:'La vibration est ressentie par le toucher : c’est un signal tactile. Cette famille complète celles présentées dans le tableau Jocastore.'},
+ {icon:'🔥',title:'Une odeur de fumée attire ton attention alors que tu es dans le jardin.',hint:'Tu n’as encore rien vu ni entendu.',answers:['olfactif'],reason:'L’odeur est perçue par l’odorat : c’est ici un indice ou signal olfactif. Ce signal est naturel, et non un message codé volontairement.'},
+ {icon:'👮',title:'Un agent de circulation lève le bras pour demander aux voitures de s’arrêter.',hint:'Le geste est visible, même si l’agent ne parle pas.',answers:['optique'],reason:'Le geste transmet une consigne visible. On le classe parmi les signaux optiques.'},
+ {icon:'🚒',title:'Un camion de pompiers approche : sa sirène retentit et ses feux bleus clignotent.',hint:'Il utilise deux signaux en même temps.',answers:['sonore','lumineux'],reason:'La sirène est un signal sonore, les feux bleus sont des signaux lumineux. Deux formes de signaux sont associées pour attirer l’attention.'},
+ {icon:'🚆',title:'À un passage à niveau, une sonnerie retentit et des feux rouges clignotent.',hint:'Plusieurs moyens signalent l’arrivée d’un train.',answers:['sonore','lumineux'],reason:'Le passage à niveau associe un avertissement sonore et un avertissement lumineux.'},
+ {icon:'📱',title:'Un téléphone reçoit un message par le réseau mobile, son écran s’allume et il vibre.',hint:'Pense à la transmission du message, puis à l’avertissement de la personne.',answers:['radio','lumineux','tactile'],reason:'Les données arrivent par ondes radio ; l’écran produit un signal lumineux ; la vibration un signal tactile. Un même appareil utilise donc plusieurs signaux successifs.'}
+];
+let index=0;
+let selected=cases.map(()=>new Set());
+let shown=cases.map(()=>false);
+const $=id=>document.getElementById(id);
+function display(name){document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id===name));window.scrollTo(0,0)}
+function isMulti(i){return i>=7}
+function eq(a,b){return a.size===b.length && b.every(x=>a.has(x))}
+function render(){const q=cases[index];display('game');$('roundName').textContent=isMulti(index)?'Manche 2 • Plusieurs signaux à la fois':'Manche 1 • Une situation, une famille';$('roundDesc').textContent=isMulti(index)?'Attention : plusieurs réponses peuvent être justes.':'Choisis la nature principale du signal présenté.';$('counter').textContent=`${index+1} / ${cases.length}`;$('bar').style.width=`${((index+1)/cases.length)*100}%`;$('caseNum').textContent=`Situation ${index+1}`;$('caseIcon').textContent=q.icon;$('question').textContent=q.title;$('caseHint').textContent=q.hint;$('prompt').textContent=isMulti(index)?'Quels types de signaux sont utilisés ?':'De quel type de signal s’agit-il ?';$('instructions').textContent=isMulti(index)?'Tu peux cocher plusieurs catégories avant de révéler la réponse.':'Choisis une seule catégorie, puis révèle la réponse.';$('types').innerHTML='';
+ labels.forEach((type,i)=>{const b=document.createElement('button');b.type='button';b.className='type';b.setAttribute('aria-pressed',String(selected[index].has(type.id)));b.innerHTML=`<span class="emoji" aria-hidden="true">${type.icon}</span><span>${type.name}</span><span class="tick">${selected[index].has(type.id)?'✓':'○'}</span>`;b.addEventListener('click',()=>pick(type.id));if(selected[index].has(type.id))b.classList.add('selected');if(shown[index]){if(q.answers.includes(type.id)){b.classList.add('correct');b.querySelector('.tick').textContent='✓'}else if(selected[index].has(type.id)){b.classList.add('wrong');b.querySelector('.tick').textContent='×'}b.disabled=true} $('types').appendChild(b)});
+ $('check').style.display=shown[index]?'none':'inline-flex';$('next').style.display=shown[index]?'inline-flex':'none';$('next').textContent=index===cases.length-1?'Voir le bilan →':'Situation suivante →';$('back').disabled=index===0;
+ if(shown[index]){$('feedback').classList.add('visible');const answer=q.answers.map(id=>labels.find(l=>l.id===id).name.toLowerCase()).join(' + ');$('feedback').innerHTML=`<strong>${eq(selected[index],q.answers)?'Bien vu !':'À retenir : '+answer.charAt(0).toUpperCase()+answer.slice(1)}</strong>${q.reason}`;}else{$('feedback').classList.remove('visible');$('feedback').textContent=''}
+}
+function pick(id){if(shown[index])return;const set=selected[index];if(isMulti(index)){if(set.has(id))set.delete(id);else set.add(id)}else{if(set.has(id))set.clear();else{set.clear();set.add(id)}}render()}
+function reveal(){if(shown[index])return;shown[index]=true;render()}
+function next(){if(!shown[index]){reveal();return}if(index===cases.length-1){display('end');return}index++;render()}
+function previous(){if(index>0){index--;render()}}
+function reset(){index=0;selected=cases.map(()=>new Set());shown=cases.map(()=>false);render()}
+$('start').addEventListener('click',reset);$('check').addEventListener('click',reveal);$('next').addEventListener('click',next);$('back').addEventListener('click',previous);$('restart').addEventListener('click',reset);$('review').addEventListener('click',()=>{index=cases.length-1;render()});
+document.addEventListener('keydown',e=>{if(!document.getElementById('game').classList.contains('active'))return;if(['BUTTON','INPUT','TEXTAREA'].includes(document.activeElement?.tagName)&&e.key==='Enter')return;if(/^[1-6]$/.test(e.key)){e.preventDefault();pick(labels[Number(e.key)-1].id)}else if(e.key==='ArrowLeft'){e.preventDefault();previous()}else if(e.key==='ArrowRight'&&shown[index]){e.preventDefault();next()}else if(e.key==='Enter'){e.preventDefault();shown[index]?next():reveal()}});
+</script>
+</body>
+</html>
